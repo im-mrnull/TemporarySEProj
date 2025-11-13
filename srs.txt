@@ -1,0 +1,398 @@
+Here is the full Software Requirements Specification, converted to a single plain text (TXT) file based on the content you provided.
+
+```
+Software Requirements Specification (SRS)
+Project: Simple Expense Approval Chatbot
+Version: 1.0
+Authors: Dr. Sapna VM
+Shagal Verma, Shourya Rai, Shaurya Rana, Suyash Shewale
+Date: 03-09-2025
+Status: Model Answer / Approved
+
+Revision history
+Version    Date          Author       Change summary                       Approval
+1.0        03-09-2025    Instructor   Simplified SRS for implementation
+
+Approvals
+Role                 Name    Signature / Email    Date
+Course Coordinator
+
+Table of Contents
+1. Introduction
+2. Overall description
+3. External interfaces
+4. System features (detailed)
+5. Non-functional requirements (detailed)
+6. Quality attributes & Acceptance tests
+7. UML Use-Case Diagram
+8. Requirements Traceability Matrix (RTM)
+
+---
+
+1. Introduction
+
+1.1 Purpose
+This document is a Software Requirements Specification (SRS) for a Simple Expense Approval Chatbot system. It defines functional and non-functional requirements, interfaces, and verification criteria intended for instructors and students to use as a reference for developing a basic expense management solution.
+
+1.2 Scope
+Covers user interactions with the chatbot interface for expense submission and approval workflows, basic user authentication, and simple reporting. Excludes complex policy engines, external system integrations beyond basic database operations, and advanced analytics features.
+
+1.3 Audience
+Developers, QA Engineers, Students, and Assessment Evaluators.
+
+1.4 Definitions
+List of acronyms: API, UI, JSON, REST, JWT, CRUD, DB.
+
+---
+
+2. Overall description
+
+2.1 Product perspective
+The Simple Expense Approval Chatbot is a web-based conversational interface that facilitates basic expense submission and approval processes. It includes a simple chat interface, basic user authentication, expense storage in a database, and straightforward approval workflow.
+
+2.2 Major product functions (detailed)
+User authentication (simple login)
+Expense submission via chat interface
+Receipt image upload
+Basic expense validation
+Simple approval routing to managers
+Expense status tracking
+Basic expense listing and reports
+Simple notification system
+
+2.3 User roles and characteristics (expanded)
+Employee: Can submit expenses and view their status.
+Manager: Can approve/reject expenses and view team expenses.
+Admin: Can manage users and view all system data.
+
+2.4 Operating environment
+Web-based application with HTML/CSS/JavaScript frontend, backend API (Node.js/Python), simple database (SQLite/MySQL), deployed on basic web hosting or local server.
+
+2.5 Constraints
+Basic security requirements, simple file upload limitations, single approval level only, English language support only, basic error handling.
+
+---
+
+3. External interface requirements
+
+3.1 User interfaces
+Web-based chat interface with text input, file upload button, and simple navigation. Responsive design for mobile and desktop browsers.
+
+3.2 Hardware interfaces
+Standard web browser
+File system for image uploads
+Camera access for mobile devices
+
+3.3 Software interfaces
+Database (SQLite/MySQL) for data storage
+Email service for basic notifications
+File storage system for receipts
+
+3.4 Communications
+HTTP/HTTPS for web communication
+RESTful API with JSON data format
+Basic authentication tokens
+
+---
+
+[Make sure overall there are at least 15 FRs for overall project, 5 NFRS, 2 security objectives and 5 Security requirements]
+
+---
+
+4. System features (detailed)
+Each requirement below includes acceptance criteria and a reference test case. IDs follow CHAT-F-###.
+
+4.1 Authentication
+Description: Authenticate users with simple username/password and maintain sessions.
+
+Req ID: CHAT-F-001
+Requirement: The system shall authenticate users with username and password.
+Type: Functional
+Priority: High
+Source/Stakeholder: Security
+Acceptance criteria / Test case ref: AC-CHAT-F-001: Valid credentials create user session. Test: TC-Auth-01
+Comments / Dependencies: Database required
+
+Req ID: CHAT-F-002
+Requirement: The system shall maintain user sessions and roles (Employee/Manager/Admin).
+Type: Functional
+Priority: High
+Source/Stakeholder: Security
+Acceptance criteria / Test case ref: AC-CHAT-F-002: Users access appropriate features based on role. Test: TC-Auth-02
+Comments / Dependencies: Session management
+
+Req ID: CHAT-F-003
+Requirement: The system shall allow users to logout and end sessions.
+Type: Functional
+Priority: Medium
+Source/Stakeholder: Security
+Acceptance criteria / Test case ref: AC-CHAT-F-003: Logout clears session and redirects to login. Test: TC-Auth-03
+Comments / Dependencies:
+
+---
+
+4.2 Expense Submission
+Description: Allow users to submit expenses through chat interface with basic validation.
+
+Req ID: CHAT-F-010
+Requirement (shall...): The system shall allow users to submit expense details (amount, date, category, description) via chat.
+Type: Functional
+Priority: High
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-010: Chat accepts expense data and stores in database. Test: TC-Submit-01
+Comments / Dependencies: Chat interface required
+
+Req ID: CHAT-F-011
+Requirement (shall...): The system shall support receipt image upload with basic file validation.
+Type: Functional
+Priority: High
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-011: System accepts image files and stores them securely. Test: TC-Upload-01
+Comments / Dependencies: File storage required
+
+Req ID: CHAT-F-012
+Requirement (shall...): The system shall validate expense data (required fields, amount > 0).
+Type: Functional
+Priority: High
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-012: Invalid data is rejected with error messages. Test: TC-Valid-01
+Comments / Dependencies: Validation rules
+
+Req ID: CHAT-F-013
+Requirement (shall...): The system shall generate unique expense IDs and confirmation messages.
+Type: Functional
+Priority: Medium
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-013: Each expense gets unique ID and user confirmation. Test: TC-ID-01
+Comments / Dependencies: Database auto-increment
+
+Req ID: CHAT-F-014
+Requirement (shall...): The system shall support predefined expense categories (Travel, Food, Office, Other).
+Type: Functional
+Priority: Medium
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-014: Users can select from available categories. Test: TC-Cat-01
+Comments / Dependencies: Category configuration
+
+---
+
+4.3 Approval Workflow
+Description: Route expenses to managers for approval with simple workflow.
+
+Req ID: CHAT-F-020
+Requirement (shall...): The system shall route submitted expenses to assigned managers for approval.
+Type: Functional
+Priority: High
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-020: Expenses appear in manager's pending list. Test: TC-Route-01
+Comments / Dependencies: User-manager relationship
+
+Req ID: CHAT-F-021
+Requirement (shall...): The system shall allow managers to approve or reject expenses with comments.
+Type: Functional
+Priority: High
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-021: Managers can change expense status with reasons. Test: TC-Approve-01
+Comments / Dependencies: Status update logic
+
+Req ID: CHAT-F-022
+Requirement (shall...): The system shall send basic email notifications for status changes.
+Type: Functional
+Priority: Medium
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-022: Users receive emails when expense status changes. Test: TC-Email-01
+Comments / Dependencies: Email service integration
+
+Req ID: CHAT-F-023
+Requirement (shall...): The system shall update expense status (Pending/Approved/Rejected).
+Type: Functional
+Priority: High
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-023: Status changes are saved and displayed correctly. Test: TC-Status-01
+Comments / Dependencies: Database updates
+
+---
+
+4.4 Expense Tracking
+Description: Allow users to view expense status and history.
+
+Req ID: CHAT-F-030
+Requirement (shall...): The system shall allow users to view their submitted expenses via chat.
+Type: Functional
+Priority: High
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-030: Users can query and view expense list. Test: TC-View-01
+Comments / Dependencies: Database queries
+
+Req ID: CHAT-F-031
+Requirement (shall...): The system shall display expense status and manager comments.
+Type: Functional
+Priority: Medium
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-031: Status and comments are visible to users. Test: TC-Display-01
+Comments / Dependencies: UI display logic
+
+Req ID: CHAT-F-032
+Requirement (shall...): The system shall allow managers to view team expenses.
+Type: Functional
+Priority: Medium
+Source/Stakeholder: Management
+Acceptance criteria / Test case ref: AC-CHAT-F-032: Managers see expenses from their team members. Test: TC-Team-01
+Comments / Dependencies: Role-based filtering
+
+---
+
+4.5 Basic Reporting
+Description: Provide simple expense reports and summaries.
+
+Req ID: CHAT-F-040
+Requirement (shall...): The system shall generate basic expense summaries for users.
+Type: Functional
+Priority: Low
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-040: Users can view total expenses by month/category. Test: TC-Summary-01
+Comments / Dependencies: Basic calculations
+
+Req ID: CHAT-F-041
+Requirement (shall...): The system shall allow data export in CSV format.
+Type: Functional
+Priority: Low
+Source/Stakeholder: Business
+Acceptance criteria / Test case ref: AC-CHAT-F-041: Expense data can be exported to CSV file. Test: TC-Export-01
+Comments / Dependencies: File generation
+
+---
+
+5. Non-functional requirements (detailed)
+NFRs below are measurable and tied to test plans. IDs CHAT-NF-###.
+
+Req ID: CHAT-NF-001
+Requirement: System response time shall be ≤ 3 seconds for 90% of chat interactions.
+Category: Performance
+Priority: High
+Acceptance criteria / Measurement: Response testing shows 90th percentile ≤ 3s. Test: TC-Perf-01
+
+Req ID: CHAT-NF-002
+Requirement: System shall support 50 concurrent users with 98% availability.
+Category: Scalability/Reliability
+Priority: Medium
+Acceptance criteria / Measurement: Load testing and uptime monitoring verify targets. Test: TC-Load-01
+
+Req ID: CHAT-NF-003
+Requirement: All user passwords must be encrypted and stored securely.
+Category: Security
+Priority: High
+Acceptance criteria / Measurement: Password hashing verified with security review. Test: TC-Hash-01
+
+Req ID: CHAT-NF-004
+Requirement: System shall maintain expense data for 3 years for audit purposes.
+Category: Data Retention
+Priority: Medium
+Acceptance criteria / Measurement: Data retention policy implemented and tested. Test: TC-Retain-01
+
+Req ID: CHAT-NF-005
+Requirement: Chat interface shall be usable on mobile and desktop browsers.
+Category: Usability
+Priority: High
+Acceptance criteria / Measurement: Interface testing on multiple devices and browsers. Test: TC-Mobile-01
+
+---
+
+5.1. Security
+
+5.1.1 Security Objectives
+This section lists 2 security objectives for the project.
+1. User Authentication: Ensure only authorized users can access the system and their own data.
+2. Data Protection: Protect sensitive expense and user information from unauthorized access.
+
+5.1.2 Security Requirements
+
+Req ID: CHAT-SR-001
+Requirement (shall...): HTTPS mandatory for all web communications.
+Type: Security
+Priority: High
+Acceptance criteria / Test case ref: SSL certificate installed and HTTP redirects to HTTPS. Test: TC-SSL-01
+
+Req ID: CHAT-SR-002
+Requirement (shall...): User passwords must be hashed using bcrypt or similar.
+Type: Security
+Priority: High
+Acceptance criteria / Test case ref: Password storage review confirms proper hashing. Test: TC-PWD-01
+
+Req ID: CHAT-SR-003
+Requirement (shall...): File uploads must be restricted to images only (jpg, png, pdf).
+Type: Security
+Priority: High
+Acceptance criteria / Test case ref: File type validation prevents malicious uploads. Test: TC-FILE-01
+
+Req ID: CHAT-SR-004
+Requirement (shall...): User sessions must expire after 2 hours of inactivity.
+Type: Security
+Priority: Medium
+Acceptance criteria / Test case ref: Session timeout testing validates automatic logout. Test: TC-TIMEOUT-01
+
+Req ID: CHAT-SR-005
+Requirement (shall...): SQL injection protection through parameterized queries.
+Type: Security
+Priority: High
+Acceptance criteria / Test case ref: Code review confirms prepared statements usage. Test: TC-SQL-01
+
+---
+
+6. Quality attributes & Acceptance tests
+Exit criteria for acceptance: All high-priority functional requirements implemented and verified, no critical security vulnerabilities, basic performance targets met, and RTM shows all test cases passed.
+Acceptance test suites: Authentication, Expense Submission, Approval Workflow, Basic Performance, Security, and Usability tests.
+
+---
+
+7. System models and diagrams
+
+7.1 UML Use-Case diagram
+At least 2 UML use case diagrams to be created:
+1. Employee Use Cases: Login, Submit Expense, Upload Receipt, View Status, View History
+2. Manager Use Cases: Login, View Pending Expenses, Approve/Reject Expenses, View Team Reports
+
+---
+
+8. Requirements Traceability Matrix (RTM)
+
+Req ID: CHAT-F-001
+Requirement short: User Authentication
+Section ref / Design Spec: 4.1 / DS-Auth-01
+Module: AuthModule
+Test case(s): TC-Auth-01
+Status (N/P/A): N
+Comments:
+
+Req ID: CHAT-F-010
+Requirement short: Expense Submission
+Section ref / Design Spec: 4.2 / DS-Submit-01
+Module: ExpenseModule
+Test case(s): TC-Submit-01
+Status (N/P/A): N
+Comments:
+
+Req ID: CHAT-F-020
+Requirement short: Approval Routing
+Section ref / Design Spec: 4.3/DS-Approve-01
+Module: WorkflowModule
+Test case(s): TC-Route-01
+Status (N/P/A): N
+Comments:
+
+Req ID: CHAT-NF-001
+Requirement short: Response Time
+Section ref / Design Spec: 5/ DS-Perf-01
+Module: WebInterface
+Test case(s): TC-Perf-01
+Status (N/P/A): N
+Comments:
+
+Req ID: CHAT-SR-001
+Requirement short: HTTPS Communication
+Section ref / Design Spec: 5.1.2 / DS-Sec-01
+Module: WebServer
+Test case(s): TC-SSL-01
+Status (N/P/A): N
+Comments:
+```

@@ -1,0 +1,75 @@
+nohup: ignoring input
+Initializing database...
+Database initialized successfully!
+
+==================================================
+🚀 Expense Approval Chatbot API
+==================================================
+Server running at: http://localhost:5000
+API endpoints:
+  - POST /api/auth/login
+  - POST /api/auth/logout
+  - GET  /api/auth/me
+  - POST /api/expenses
+  - GET  /api/expenses/my
+  - GET  /api/expenses/pending
+  - PUT  /api/expenses/<id>/status
+
+Test users:
+  - john / password123 (employee)
+  - alice / password123 (manager)
+  - admin / admin123 (admin)
+==================================================
+
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.30.204.151:5000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 219-553-527
+127.0.0.1 - - [11/Nov/2025 11:20:36] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:20:37] "POST /api/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:20:37] "POST /api/expenses HTTP/1.1" 308 -
+127.0.0.1 - - [11/Nov/2025 11:20:37] "POST /api/expenses/ HTTP/1.1" 201 -
+127.0.0.1 - - [11/Nov/2025 11:20:37] "GET /api/expenses/my HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:20:37] "POST /api/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:20:37] "GET /api/expenses/pending HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:21:37] "GET /api/health?id=4829f138-ce75-4473-8332-dbf0bf673ce4&vscodeBrowserReqId=1762840297069 HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:22:18] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:22:30] "OPTIONS /api/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:22:30] "POST /api/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:23:39] "OPTIONS /api/expenses/my HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:23:39] "GET /api/expenses/my HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:23:47] "OPTIONS /api/expenses/pending HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:23:47] "GET /api/expenses/pending HTTP/1.1" 200 -
+127.0.0.1 - - [11/Nov/2025 11:24:17] "OPTIONS /api/expenses HTTP/1.1" 308 -
+ * Detected change in '/home/piripiri/Academics/SE/Project/EAchatbot/backend/routes/auth.py', reloading
+Initializing database...
+Database initialized successfully!
+
+==================================================
+🚀 Expense Approval Chatbot API
+==================================================
+Server running at: http://localhost:5000
+API endpoints:
+  - POST /api/auth/login
+  - POST /api/auth/logout
+  - GET  /api/auth/me
+  - POST /api/expenses
+  - GET  /api/expenses/my
+  - GET  /api/expenses/pending
+  - PUT  /api/expenses/<id>/status
+
+Test users:
+  - john / password123 (employee)
+  - alice / password123 (manager)
+  - admin / admin123 (admin)
+==================================================
+
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 219-553-527

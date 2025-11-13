@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Approval Chatbot</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-left">
+                <h2>💬 Expense Chatbot</h2>
+                <span id="userInfo" class="user-badge"></span>
+            </div>
+            <button id="logoutBtn" class="btn-logout">Logout</button>
+        </div>
+        
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chatMessages">
+            <!-- Messages will be inserted here -->
+        </div>
+        
+        <!-- Chat Input -->
+        <div class="chat-input-container">
+            <input type="text" id="chatInput" placeholder="Type a message or 'help' for commands..." 
+                   autocomplete="off">
+            <button id="sendBtn" class="btn-send">Send</button>
+        </div>
+        
+        <!-- File Upload Modal (hidden by default) -->
+        <div id="uploadModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3>Upload Receipt</h3>
+                <p>Upload receipt for Expense <span id="uploadExpenseId"></span></p>
+                <input type="file" id="fileInput" accept="image/*,.pdf">
+                <div class="modal-buttons">
+                    <button id="uploadBtn" class="btn-primary">Upload</button>
+                    <button id="cancelUploadBtn" class="btn-secondary">Cancel</button>
+                </div>
+                <div id="uploadError" class="error-message" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/chat.js"></script>
+</body>
+</html>

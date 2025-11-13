@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Approval Chatbot - Quick Start</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .status.checking {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: transform 0.2s;
+            margin: 10px 0;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        .info-box li {
+            padding: 5px 0;
+            color: #333;
+        }
+        code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #667eea;
+        }
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💬 Expense Approval Chatbot</h1>
+        <p class="subtitle">Quick Start Guide</p>
+        
+        <div id="status" class="status checking">
+            <div class="loader"></div>
+            Checking backend server status...
+        </div>
+        
+        <div id="startButton" style="display: none;">
+            <a href="frontend/index.html" class="btn">🚀 Launch Application</a>
+        </div>
+        
+        <div class="info-box">
+            <h3>📋 Test Accounts</h3>
+            <ul>
+                <li><strong>Employee:</strong> <code>john / password123</code></li>
+                <li><strong>Manager:</strong> <code>alice / password123</code></li>
+                <li><strong>Admin:</strong> <code>admin / admin123</code></li>
+            </ul>
+        </div>
+        
+        <div class="info-box">
+            <h3>💬 Quick Commands</h3>
+            <ul>
+                <li><code>submit expense</code> - Submit a new expense</li>
+                <li><code>view my expenses</code> - See your expenses</li>
+                <li><code>view pending</code> - See pending approvals (manager)</li>
+                <li><code>approve EXP001</code> - Approve expense (manager)</li>
+                <li><code>help</code> - Show all commands</li>
+            </ul>
+        </div>
+        
+        <div class="info-box">
+            <h3>🔧 Backend Status</h3>
+            <p>API Server: <strong id="apiStatus">Checking...</strong></p>
+            <p style="margin-top: 10px; font-size: 14px; color: #666;">
+                If the backend is not running, open a terminal and run:
+            </p>
+            <p style="margin-top: 5px;">
+                <code>cd backend && python3 app.py</code>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = 'http://localhost:5000';
+        
+        async function checkBackend() {
+            try {
+                const response = await fetch(`${API_URL}/api/health`);
+                if (response.ok) {
+                    document.getElementById('status').className = 'status success';
+                    document.getElementById('status').innerHTML = '✅ Backend server is running! You can start using the application.';
+                    document.getElementById('apiStatus').textContent = 'Running ✅';
+                    document.getElementById('startButton').style.display = 'block';
+                } else {
+                    throw new Error('Server not responding');
+                }
+            } catch (error) {
+                document.getElementById('status').className = 'status error';
+                document.getElementById('status').innerHTML = '❌ Backend server is not running. Please start the backend server first.';
+                document.getElementById('apiStatus').textContent = 'Not Running ❌';
+                
+                // Retry after 3 seconds
+                setTimeout(checkBackend, 3000);
+            }
+        }
+        
+        // Check backend on load
+        checkBackend();
+    </script>
+</body>
+</html>
